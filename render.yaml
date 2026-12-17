@@ -1,0 +1,19 @@
+# Blueprint de Render (https://render.com) — despliegue con HTTPS automático.
+# El disco persistente guarda la base de datos, las entregas y los audios subidos.
+services:
+  - type: web
+    name: operacion-lumiere
+    runtime: docker
+    plan: starter            # los discos persistentes requieren un plan de pago
+    healthCheckPath: /healthz
+    disk:
+      name: lumiere-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false          # Render la pedirá al crear el servicio (no se guarda en git)
+      - key: PUBLIC_URL
+        sync: false
+      - key: DEFAULT_DURATION_MIN
+        value: "90"
