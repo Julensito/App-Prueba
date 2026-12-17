@@ -1,0 +1,26 @@
+# Servidor propio (VPS o equipo del centro con dominio público).
+# Caddy obtiene y renueva automáticamente el certificado HTTPS de Let's Encrypt.
+#   1. Apunta tu dominio (registro A) a la IP del servidor.
+#   2. Copia ../.env.example a ../.env y rellénalo (PUBLIC_URL=https://tu-dominio).
+#   3. Edita el dominio en deploy/Caddyfile.
+#   4. docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  app:
+    build: ..
+    env_file: ../.env
+    environment:
+      DATA_DIR: /data
+      NODE_ENV: production
+    volumes:
+      - lumiere-data:/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    restart: unless-stopped
+volumes:
+  lumiere-data:
+  caddy-data:

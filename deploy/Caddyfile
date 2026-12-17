@@ -1,0 +1,8 @@
+# Cambia por tu dominio real:
+lumiere.tu-escuela.es {
+	encode gzip
+	request_body {
+		max_size 50MB
+	}
+	reverse_proxy app:3000
+}
